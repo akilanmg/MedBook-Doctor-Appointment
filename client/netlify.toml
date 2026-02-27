@@ -1,0 +1,20 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  VITE_SUPABASE_URL = "https://kpohmnxysrcuhlwhratu.supabase.co"
+  VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtwb2htbnh5c3JjdWhsd2hyYXR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0MDg0NjQsImV4cCI6MjA4Njk4NDQ2NH0.qHNTG0xVJhAmV73CxY2OuAlqUPTIFYRNlpToG8HStYI"
+  VITE_API_URL = "https://server-ten-jet-46.vercel.app"
+
+# Proxy API requests to the backend server (fallback)
+[[redirects]]
+  from = "/api/*"
+  to = "https://server-ten-jet-46.vercel.app/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
